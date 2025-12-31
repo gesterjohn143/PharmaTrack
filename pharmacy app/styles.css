@@ -1,0 +1,417 @@
+/* Custom styles for Pharmacy Medicine Tracker */
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Fade in animation for main app */
+#mainApp {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Status badge styles */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-valid {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-expiring {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.status-expired {
+    background-color: #ef4444;
+    color: white;
+}
+
+.status-badge.expired {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Low stock warning */
+.low-stock {
+    color: #B45309;
+    font-weight: 600;
+}
+
+.low-stock-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #FEF3C7;
+    color: #92400E;
+    margin-left: 0.5rem;
+}
+
+/* Highlight row for low stock items */
+tr.low-stock-row {
+    background-color: #FFFBEB;
+}
+
+tr.low-stock-row:hover {
+    background-color: #FEF3C7;
+}
+
+/* Table row hover effects */
+#medicinesTableBody tr {
+    transition: all 0.2s ease;
+}
+
+#medicinesTableBody tr:hover {
+    background-color: #f9fafb;
+    transform: scale(1.01);
+}
+
+/* Button animations */
+.btn-hover {
+    transition: all 0.2s ease;
+}
+
+.btn-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Modal animation */
+.modal-enter {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+/* Refresh button spinning animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.refresh-spinning .fa-sync {
+    animation: spin 1s linear infinite;
+}
+
+.refresh-spinning {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Form input focus effects */
+.form-input {
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    transform: scale(1.02);
+}
+
+/* Success message styles */
+.success-message {
+    background-color: #10b981;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Error message styles */
+.error-message {
+    background-color: #ef4444;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Warning message styles */
+.warning-message {
+    background-color: #f59e0b;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .table-responsive {
+        overflow-x: auto;
+    }
+    
+    .modal-content {
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+}
+
+/* Expiry date highlighting */
+.expiry-highlight {
+    position: relative;
+}
+
+.expiry-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(239, 68, 68, 0.1);
+    border-radius: 0.25rem;
+    z-index: -1;
+}
+
+/* Search bar styling */
+.search-container {
+    position: relative;
+}
+
+.search-container::before {
+    content: '\f002';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+}
+
+.search-input {
+    padding-left: 2.5rem;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Notification badge */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Empty state styling */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #6b7280;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Action buttons styling */
+.action-btn {
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0 0.25rem;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+.buy-btn {
+    background-color: #10b981;
+    color: white;
+}
+
+.buy-btn:hover {
+    background-color: #059669;
+}
+
+.edit-btn {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #2563eb;
+}
+
+.delete-btn {
+    background-color: #ef4444;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+
+/* Form validation styles */
+.form-input:invalid {
+    border-color: #ef4444;
+}
+
+.form-input:valid {
+    border-color: #10b981;
+}
+
+/* Date input styling */
+input[type="date"] {
+    cursor: pointer;
+}
+
+/* Responsive table */
+@media (max-width: 640px) {
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .table-container table {
+        min-width: 600px;
+    }
+}
+
+/* Remove aggressive overlay hiding - let JavaScript control it */
+/* Commenting out the aggressive rules that interfere with normal operation */
+
+/*
+.loading-overlay,
+.modal-backdrop,
+.fade,
+[id*="overlay"],
+[id*="modal"],
+[class*="overlay"],
+[class*="modal"],
+[class*="backdrop"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -9999 !important;
+}
+
+body {
+    pointer-events: auto !important;
+    overflow: auto !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+*/
+
+/* Ensure main app is clickable */
+#mainApp {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+    position: relative !important;
+}
+
+/* Loading overlay - let JavaScript control visibility */
+#loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+#loadingOverlay.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}

@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read/write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Medicines collection rules (SHARED across all users)
+    match /medicines/{medicineId} {
+      // Allow read if user is authenticated
+      allow read: if request.auth != null;
+      
+      // Allow create/update/delete if user is authenticated (shared medicines)
+      allow create: if request.auth != null && isValidMedicine();
+      allow update, delete: if request.auth != null;
+      
+      // Validate medicine data (no userId required for shared medicines)
+      function isValidMedicine() {
+        return request.resource.data.keys().hasAll([
+          'name',
+          'medicineType',
+          'batchNumber',
+          'quantity',
+          'price',
+          'expiryDate'
+        ]) &&
+        request.resource.data.name is string &&
+        request.resource.data.medicineType is string &&
+        request.resource.data.batchNumber is string &&
+        request.resource.data.quantity is int &&
+        request.resource.data.price is number &&
+        request.resource.data.expiryDate is string;
+      }
+    }
+    
+    // Sales collection rules (user-specific)
+    match /sales/{saleId} {
+      // Allow read if user is authenticated
+      allow read: if request.auth != null;
+      
+      // Allow create if user is authenticated and data is valid
+      allow create: if request.auth != null && 
+                    request.resource.data.userId == request.auth.uid &&
+                    isValidSale();
+      
+      // Validate sale data
+      function isValidSale() {
+        return request.resource.data.keys().hasAll([
+          'medicineId',
+          'medicineName',
+          'medicineType',
+          'batchNumber',
+          'quantity',
+          'unitPrice',
+          'totalAmount',
+          'saleDate',
+          'userId'
+        ]) &&
+        request.resource.data.medicineId is string &&
+        request.resource.data.medicineName is string &&
+        request.resource.data.medicineType is string &&
+        request.resource.data.batchNumber is string &&
+        request.resource.data.quantity is int &&
+        request.resource.data.unitPrice is number &&
+        request.resource.data.totalAmount is number &&
+        request.resource.data.saleDate is string &&
+        request.resource.data.userId == request.auth.uid;
+      }
+    }
+    
+    // Deny all other access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Login Section -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+             style="background-image: url('images/bgrnd.jpg');">
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md relative z-10 bg-opacity-70">
+            <div class="text-center mb-8">
+                <i class="fas fa-pills text-4xl text-blue-600 mb-4"></i>
+                <h1 class="text-3xl font-bold text-gray-800">PharmaTrack</h1>
+                <p class="text-gray-600 mt-2">Manage your medicines efficiently</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="email" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="password" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+            </form>
+            
+            <div id="loginError" class="mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg hidden">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                <span id="loginErrorMessage"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-md">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <i class="fas fa-pills text-3xl text-blue-600 mr-3"></i>
+                        <h1 class="text-2xl font-bold text-gray-800">PharmaTrack</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span id="userEmail" class="text-gray-600"></span>
+                        <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-capsules text-3xl text-blue-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Medicines</p>
+                            <p id="totalMedicines" class="text-2xl font-bold text-gray-800">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-3xl text-yellow-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600 text-sm">Expiring Soon</p>
+                            <p id="expiringSoon" class="text-2xl font-bold text-gray-800">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-times-circle text-3xl text-red-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600 text-sm">Expired</p>
+                            <p id="expiredCount" class="text-2xl font-bold text-gray-800">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-3xl text-green-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600 text-sm">Valid</p>
+                            <p id="validCount" class="text-2xl font-bold text-gray-800">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-peso-sign text-3xl text-purple-500 mr-4"></i>
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Sales</p>
+                            <p id="totalSales" class="text-2xl font-bold text-gray-800">₱0.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="bg-white rounded-lg shadow p-6 mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="flex space-x-4">
+                        <button id="addMedicineBtn" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                            <i class="fas fa-plus mr-2"></i>Add Medicine
+                        </button>
+                        <button id="salesBtn" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition">
+                            <i class="fas fa-cash-register mr-2"></i>Sales
+                        </button>
+                        <button id="salesHistoryBtn" class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition">
+                            <i class="fas fa-history mr-2"></i>Sales History
+                        </button>
+                        <button id="refreshBtn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-sync mr-2"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <input type="text" id="searchInput" placeholder="Search medicines..." 
+                               class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        
+                        <select id="filterSelect" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">All Medicines</option>
+                            <option value="valid">Valid</option>
+                            <option value="expiring">Expiring Soon</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicines Table -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="px-6 py-4 bg-gray-50 border-b">
+                    <h2 class="text-xl font-semibold text-gray-800">Medicine Inventory</h2>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batch Number</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Medicine Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price (₱)</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expiry Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicinesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Medicines will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="noMedicinesMessage" class="text-center py-8 text-gray-500 hidden">
+                        <i class="fas fa-inbox text-4xl mb-4"></i>
+                        <p>No medicines found. Add your first medicine to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Medicine Modal -->
+    <div id="medicineModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-full max-w-md">
+            <h3 id="modalTitle" class="text-xl font-semibold mb-6">Add New Medicine</h3>
+            
+            <form id="medicineForm" class="space-y-4">
+                <input type="hidden" id="medicineId">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Medicine Type</label>
+                    <select id="medicineType" required 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select medicine type</option>
+                        <option value="Amoxicillin">Amoxicillin</option>
+                        <option value="Ibuprofen">Ibuprofen</option>
+                        <option value="Paracetamol">Paracetamol</option>
+                        <option value="Aspirin">Aspirin</option>
+                        <option value="Ciprofloxacin">Ciprofloxacin</option>
+                        <option value="Metformin">Metformin</option>
+                        <option value="Lisinopril">Lisinopril</option>
+                        <option value="Atorvastatin">Atorvastatin</option>
+                        <option value="Omeprazole">Omeprazole</option>
+                        <option value="Azithromycin">Azithromycin</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Medicine Name</label>
+                    <input type="text" id="medicineName" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                    <input type="number" id="quantity" required min="1"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Batch Number</label>
+                    <input type="text" id="batchNumber" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Price (₱)</label>
+                    <input type="number" id="price" required min="0" step="0.01"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter price">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                    <input type="date" id="expiryDate" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" id="saveBtn" class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-save mr-2"></i>Save
+                    </button>
+                    <button type="button" id="cancelBtn" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sales Modal -->
+    <div id="salesModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-full max-w-lg">
+            <h3 class="text-xl font-semibold mb-6">Process Sale</h3>
+            
+            <form id="salesForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Select Medicine</label>
+                    <select id="saleMedicineSelect" required 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select a medicine</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                    <input type="number" id="saleQuantity" required min="1"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Enter quantity">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Unit Price (₱)</label>
+                    <input type="number" id="salePrice" required min="0" step="0.01" readonly
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Price will be auto-filled">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Total Amount (₱)</label>
+                    <input type="number" id="totalAmount" required min="0" step="0.01" readonly
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Total will be calculated">
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-600">
+                        <strong>Available Stock:</strong> 
+                        <span id="availableStock" class="font-semibold">0</span> units
+                    </p>
+                    <p class="text-sm text-gray-600 mt-1">
+                        <strong>Medicine Type:</strong> 
+                        <span id="selectedMedicineType" class="font-semibold">-</span>
+                    </p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-cash-register mr-2"></i>Complete Sale
+                    </button>
+                    <button type="button" id="cancelSaleBtn" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sales History Modal -->
+    <div id="salesHistoryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-full max-w-4xl max-h-[80vh] overflow-hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Sales History</h3>
+                <button id="closeSalesHistoryBtn" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="mb-4 flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <span id="salesCount">0</span> sales recorded
+                </div>
+            </div>
+            
+            <div class="overflow-y-auto max-h-[60vh]">
+                <div id="salesHistoryContainer">
+                    <!-- Sales history will be grouped by day here -->
+                </div>
+                
+                <div id="noSalesMessage" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-receipt text-4xl mb-4"></i>
+                    <p>No sales recorded yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-full max-w-md text-center">
+            <div class="mb-6">
+                <i class="fas fa-check-circle text-5xl text-green-500 mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Welcome Back!</h3>
+                <p class="text-gray-600">You have successfully logged in to PharmaTrack</p>
+            </div>
+            
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                <p class="text-sm text-blue-800">
+                    <strong>Logged in as:</strong><br>
+                    <span id="welcomeEmail" class="font-semibold"></span>
+                </p>
+            </div>
+            
+            <button onclick="hideWelcomeModal()" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+                <i class="fas fa-thumbs-up mr-2"></i>Get Started
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Notification container -->
+    <div id="notificationContainer" class="fixed top-4 right-4 z-50"></div>
+    
+    <!-- Debug button for clearing overlays -->
+    <button id="debugClearBtn" class="fixed bottom-4 right-4 bg-red-600 text-white px-4 py-2 rounded-lg z-50 hidden">
+        Clear Overlays
+    </button>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
